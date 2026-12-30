@@ -769,7 +769,13 @@ bool Node4D::is_visible_in_tree() const {
 }
 
 void Node4D::set_visible(const bool p_visible) {
+	if (_is_visible == p_visible) {
+		return;
+	}
 	_is_visible = p_visible;
+	if (is_inside_tree()) {
+		_propagate_visibility_changed();
+	}
 }
 
 void Node4D::_propagate_visibility_changed() {
